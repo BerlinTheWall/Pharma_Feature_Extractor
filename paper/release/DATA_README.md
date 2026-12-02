@@ -10,24 +10,45 @@ remains the reference.
 
 ## How the data was made
 
-The fields were extracted with the original version of the pipeline
-(https://github.com/BerlinTheWall/Pharma_Feature_Extractor, tag
-`paper-original`), using Llama 3.1 8B. The quality of nine of the fields was
-measured on 20 annotated monographs, and the results are in the paper
-(in preparation). In short:
+All fields were extracted with Llama 3.1 8B (temperature 0.1), run locally
+with Ollama 0.40.18. Two versions of the pipeline were used
+(https://github.com/BerlinTheWall/Pharma_Feature_Extractor):
 
-- the adverse events, contraindications, drug interactions and indications
-  miss a part of the items listed in the monograph;
-- the serious warnings and precautions have a low recall, since this version
-  read them from two fixed pages of each monograph;
-- the 14 other fields were not evaluated.
+- **Nine evaluated fields, improved version** [TAG PENDING]: indications,
+  contraindications, serious warnings and precautions, adverse events, drug
+  interactions, kidney and liver dose adjustment, and the pregnancy and
+  breastfeeding recommendations. This version finds each section of the
+  monograph (from the PDF bookmarks, or by searching the text) and gives the
+  whole section to the model. Two cleaning steps follow: (1) the two example
+  terms shown in the instructions to the model ("hereditary angioedema",
+  "severe hepatic impairment") are removed when the section does not contain
+  them; (2) when fewer than half of the terms of a list field are found in its
+  section, the terms not found are removed.
+- **14 other fields, original version** (tag `paper-original`): brand,
+  company, dates, ingredients, dosage, pharmacokinetics, metabolism,
+  elimination, pharmacodynamics and the pregnancy and breastfeeding summaries.
+  These fields were not evaluated.
 
-A newer version of the pipeline, described in the paper, has a higher recall,
-but it was not used for this dataset.
+The quality of the nine fields was measured on 20 annotated monographs, and
+the results are in the paper [CITATION PENDING]. Known errors that remain:
+
+- the model sometimes adds terms that are not in the section, for example
+  other drugs of the same class in the drug interactions; about 2.6% of the
+  list terms that are left are not found in their section;
+- the serious warnings and precautions hold the boxed warning when the
+  monograph has one, and otherwise the whole Warnings and Precautions section,
+  so they can be long;
+- the "contraindicated" option of the four categorical fields is sometimes
+  chosen when the monograph only asks for caution.
+
+The first version of this dataset, with all 23 fields from the original
+version, is kept as `monograph_extractions_release_original_pipeline.csv`.
 
 ## Files
 
 - `monograph_extractions_release.csv` (UTF-8) and `.xlsx`: the same table.
+- `monograph_extractions_release_original_pipeline.csv` and `.xlsx`: the first
+  version, all fields from the original pipeline.
 
 ## Columns
 
@@ -50,7 +71,8 @@ but it was not used for this dataset.
 | Note | Warning for the rows that should not be used |
 
 Values such as `section_not_found` or `no breastfeeding information found`
-mean that the pipeline did not find the field.
+mean that the pipeline did not find the field; `none_found` means that the
+section was found but no term was extracted from it.
 
 ## Links and DINs
 
@@ -67,8 +89,9 @@ repository (https://github.com/BerlinTheWall/Pharma_Feature_Extractor/tree/main/
 ## Scanned monographs
 
 Four monographs (LEVOFLOXACIN 500mg and RIVA-METOPROLOL-L 25mg, 50mg and
-100mg) are scanned PDF files with almost no text. Most of their list fields
-were not taken from the document, and these rows are marked in `Note`. One
+100mg) are scanned PDF files with almost no text. Most of their nine
+improved fields are `section_not_found`, most of their 14 other fields were
+not taken from the document, and these rows are marked in `Note`. One
 other scanned monograph (DILTIAZEM HYDROCHLORIDE INJECTION 5mg/ml) could not
 be read and is not in the table.
 
