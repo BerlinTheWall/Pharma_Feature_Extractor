@@ -8,6 +8,8 @@ January 2026. There is one row per monograph.
 errors. They must not be used for clinical decisions. The monograph itself
 remains the reference.
 
+DOI: https://doi.org/10.5281/zenodo.24749807
+
 ## How the data was made
 
 All fields were extracted with Llama 3.1 8B (temperature 0.1), run locally
@@ -41,14 +43,9 @@ the results are in the paper [CITATION PENDING]. Known errors that remain:
 - the "contraindicated" option of the four categorical fields is sometimes
   chosen when the monograph only asks for caution.
 
-The first version of this dataset, with all 23 fields from the original
-version, is kept as `monograph_extractions_release_original_pipeline.csv`.
-
 ## Files
 
 - `monograph_extractions_release.csv` (UTF-8) and `.xlsx`: the same table.
-- `monograph_extractions_release_original_pipeline.csv` and `.xlsx`: the first
-  version, all fields from the original pipeline.
 
 ## Columns
 
@@ -94,6 +91,14 @@ improved fields are `section_not_found`, most of their 14 other fields were
 not taken from the document, and these rows are marked in `Note`. One
 other scanned monograph (DILTIAZEM HYDROCHLORIDE INJECTION 5mg/ml) could not
 be read and is not in the table.
+
+## How to cite
+
+Katebpourshahidi, H. (2026). Structured fields extracted from 1,433 Health
+Canada product monographs with a large language model (Version 1.0) [Data set].
+Zenodo. https://doi.org/10.5281/zenodo.24749807
+
+Please also cite the paper that describes the pipeline [CITATION PENDING].
 
 ## License
 
